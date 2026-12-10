@@ -116,6 +116,11 @@ public static class Vector3Extensions
         return Vector3.Lerp(from, to, t);
     }
 
+    public static Vector3 LerpUnclamped(this Vector3 from, Vector3 to, float t)
+    {
+        return Vector3.LerpUnclamped(from, to, t);
+    }
+
     private static Vector3 PerpendicularDirection(
         Vector3 start,
         Vector3 end,
