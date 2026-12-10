@@ -26,3 +26,6 @@ public static class Easings
           : ((Mathf.Pow((2.0f * x) - 2.0f, 2.0f) * (((c2 + 1.0f) * ((x * 2.0f) - 2.0f)) + c2)) + 2.0f) / 2.0f;
     }
 }
+
+
+

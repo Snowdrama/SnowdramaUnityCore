@@ -81,7 +81,7 @@ public class SceneController_TransitionKeyObject : ScriptableObject
                     disableTime = _confirmationDisableTime_Yes,
                     pressCallback = () =>
                     {
-                        SaveManager.NewGame(false);
+                        SaveDataManager.NewGame();
                         onModalConfirm?.Invoke();
                         SceneController.GoToScene(_sceneName);
                         onModalCancel = null;

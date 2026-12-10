@@ -35,7 +35,12 @@ public class FileHelper
 #if UNITY_WEBGL && !UNITY_EDITOR
         //No saving images in WebGL
 #else
-        Debug.Log($"WriteAllBytes, Not WebGL");
+        var filename = Path.GetFileName(path);
+        var mainPath = path.Replace(filename, "");
+        if (!Directory.Exists(mainPath))
+        {
+            Directory.CreateDirectory(mainPath);
+        }
         File.WriteAllBytes(path, data);
 #endif
     }
@@ -46,7 +51,12 @@ public class FileHelper
         Debug.Log($"WriteAllText, WebGL");
         WebGLBinding.SetToLocalStorage(path, data);
 #else
-        Debug.Log($"WriteAllText, Not WebGL");
+        var filename = Path.GetFileName(path);
+        var mainPath = path.Replace(filename, "");
+        if (!Directory.Exists(mainPath))
+        {
+            Directory.CreateDirectory(mainPath);
+        }
         File.WriteAllText(path, data);
 #endif
     }
