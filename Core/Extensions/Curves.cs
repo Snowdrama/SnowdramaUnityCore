@@ -42,9 +42,9 @@ public static class Curves
 
         var control =
             //the bias makes it so I can control where along the line segment
-            startPosition.Lerp(endPosition, arcBias) +
+            startPosition.LerpUnclamped(endPosition, arcBias) +
             //this makes a roughly perpindicular line to make the control arc
-            (perpindicular.Rotated(axis.Normalized(), arcRotation) * arcHeight);
+            (perpindicularRotated * arcHeight);
 
 
 
@@ -60,8 +60,8 @@ public static class Curves
             (2.0f * u * t * control) +
             (t * t * endPosition);
 
-        var rotation = Quaternion.Lerp(startRotation, endRotation, t);
-        var scale = startScale.Lerp(endScale, t);
+        var rotation = Quaternion.LerpUnclamped(startRotation, endRotation, t);
+        var scale = startScale.LerpUnclamped(endScale, t);
 
         return (position, rotation, scale, perpindicular, perpindicularRotated);
     }
