@@ -70,7 +70,7 @@ namespace Snowdrama
         }
         public void HideCanvasModal()
         {
-            targetAlpha = 1.0f;
+            targetAlpha = 0.0f;
         }
     }
 }
