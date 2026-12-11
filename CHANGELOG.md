@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Merged SaveManager2, SaveDataManager now uses V2 BIG overhaul, still looks 'similar' big change is GameDataManager is generated from base stuff as well as things labeled `[GenerateDataStorageAttribute]` Codegen lives in another project but is managed by installing it as a DLL so should just work out of the box if you add any struct with `[GenerateDataStorageAttribute]` as a header for the struct.
 * New Set/Get function names are `Set_[type]` so `Set_float` or `Set_Vector2` custom structs will be generated as `Set_MyCustomStruct`
 * Added easings/curves code from Godot into Unity format, added the Vector3Extensions needed for Curves
+* Fixes for modals to use `CanvasModal` class for managing the CanvasGroup animating
 
 ## [0.9.8] 2026-28-10
 * Started on SaveManager2 It's still under construction. Needs testing tools and samples still.

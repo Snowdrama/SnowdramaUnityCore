@@ -1,3 +1,4 @@
+using Snowdrama;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,7 +11,7 @@ using UnityEngine.UI;
 /// "Can't delete last object -> Ok"
 /// "Needs a key to open -> Ok"
 /// </summary>
-[RequireComponent(typeof(CanvasGroup))]
+[RequireComponent(typeof(CanvasModal))]
 public class ModalNotice : MonoBehaviour
 {
     [SerializeField] private GameObject modalPanel;
@@ -21,18 +22,12 @@ public class ModalNotice : MonoBehaviour
 
     private OpenNoticeModalMessage saveModalMessage;
     private ModalButtonData ok;
-
-    private float targetAlpha = 0.0f;
-    private float currentAlpha = 0.0f;
-    private float currentAlphaVelocity = 0.0f;
-    private CanvasGroup canvasGroup;
+    private CanvasModal canvasModal;
     private void Start()
     {
         okButton.onClick.AddListener(this.OkPressed);
-        canvasGroup = this.GetComponent<CanvasGroup>();
-
-        currentAlpha = targetAlpha = 0.0f;
-        canvasGroup.alpha = 0.0f;
+        canvasModal = this.GetComponent<CanvasModal>();
+        canvasModal.HideCanvasModal();
     }
 
     private void OnEnable()
@@ -64,12 +59,12 @@ public class ModalNotice : MonoBehaviour
             okButton.interactable = true;
             okButtonText.text = $"{ok.text}";
         }
-        targetAlpha = 1.0f;
+        canvasModal.ShowCanvasModal();
     }
     private void OkPressed()
     {
         ok.pressCallback?.Invoke();
-        targetAlpha = 0.0f;
+        canvasModal.HideCanvasModal();
     }
 
     // Update is called once per frame
@@ -85,19 +80,6 @@ public class ModalNotice : MonoBehaviour
                 okButton.interactable = true;
                 okButtonText.text = $"{ok.text}";
             }
-        }
-
-        currentAlpha = Mathf.SmoothDamp(currentAlpha, targetAlpha, ref currentAlphaVelocity, 0.1f, Mathf.Infinity, Time.unscaledDeltaTime);
-        canvasGroup.alpha = currentAlpha;
-        if (canvasGroup.alpha > 0.2f)
-        {
-            canvasGroup.interactable = true;
-            canvasGroup.blocksRaycasts = true;
-        }
-        else
-        {
-            canvasGroup.interactable = false;
-            canvasGroup.blocksRaycasts = false;
         }
     }
 }

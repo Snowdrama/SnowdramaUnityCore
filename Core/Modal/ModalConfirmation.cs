@@ -1,3 +1,4 @@
+using Snowdrama;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,18 +25,13 @@ public class ModalConfirmation : MonoBehaviour
     private ModalButtonData ok;
     private ModalButtonData cancel;
 
-    private float targetAlpha = 0.0f;
-    private float currentAlpha = 0.0f;
-    private float currentAlphaVelocity = 0.0f;
-    private CanvasGroup canvasGroup;
+    private CanvasModal canvasModal;
     private void Start()
     {
         cancelButton.onClick.AddListener(this.CancelPressed);
         okButton.onClick.AddListener(this.OkPressed);
-        canvasGroup = this.GetComponent<CanvasGroup>();
-
-        currentAlpha = targetAlpha = 0.0f;
-        canvasGroup.alpha = 0.0f;
+        canvasModal = this.GetComponent<CanvasModal>();
+        canvasModal.HideCanvasModal();
     }
 
     private void OnEnable()
@@ -78,20 +74,20 @@ public class ModalConfirmation : MonoBehaviour
             cancelButton.interactable = true;
             cancelButtonText.text = $"{cancel.text}";
         }
-        targetAlpha = 1.0f;
+        canvasModal.ShowCanvasModal();
     }
 
 
     private void CancelPressed()
     {
         cancel.pressCallback?.Invoke();
-        targetAlpha = 0.0f;
+        canvasModal.HideCanvasModal();
     }
 
     private void OkPressed()
     {
         ok.pressCallback?.Invoke();
-        targetAlpha = 0.0f;
+        canvasModal.HideCanvasModal();
     }
 
     private void Update()
@@ -118,19 +114,6 @@ public class ModalConfirmation : MonoBehaviour
                 cancelButton.interactable = true;
                 cancelButtonText.text = $"{cancel.text}";
             }
-        }
-
-        currentAlpha = Mathf.SmoothDamp(currentAlpha, targetAlpha, ref currentAlphaVelocity, 0.1f, Mathf.Infinity, Time.unscaledDeltaTime);
-        canvasGroup.alpha = currentAlpha;
-        if (canvasGroup.alpha > 0.2f)
-        {
-            canvasGroup.interactable = true;
-            canvasGroup.blocksRaycasts = true;
-        }
-        else
-        {
-            canvasGroup.interactable = false;
-            canvasGroup.blocksRaycasts = false;
         }
     }
 }
