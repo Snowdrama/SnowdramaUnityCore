@@ -17,7 +17,18 @@ namespace Snowdrama
     [RequireComponent(typeof(CanvasGroup))]
     public class CanvasModal : MonoBehaviour
     {
-        private CanvasGroup group;
+        private CanvasGroup _group;
+        private CanvasGroup CanvasGroup
+        {
+            get
+            {
+                if (_group == null)
+                {
+                    _group = this.GetComponent<CanvasGroup>();
+                }
+                return _group;
+            }
+        }
         [SerializeField] private float _fadeTime = 0.5f;
         private float _fadeSpeed => 1.0f / _fadeTime.Clamp(0.01f, float.MaxValue);
         private float _alpha = 0;
@@ -30,18 +41,18 @@ namespace Snowdrama
                 {
                     _alpha = value;
                     _alpha = _alpha.Clamp(0, 1);
-                    group.alpha = _alpha;
+                    this.CanvasGroup.alpha = _alpha;
                     if (_alpha > 0)
                     {
-                        group.blocksRaycasts = true;
-                        group.interactable = true;
-                        group.ignoreParentGroups = true;
+                        this.CanvasGroup.blocksRaycasts = true;
+                        this.CanvasGroup.interactable = true;
+                        this.CanvasGroup.ignoreParentGroups = true;
                     }
                     else
                     {
-                        group.blocksRaycasts = true;
-                        group.interactable = true;
-                        group.ignoreParentGroups = true;
+                        this.CanvasGroup.blocksRaycasts = true;
+                        this.CanvasGroup.interactable = true;
+                        this.CanvasGroup.ignoreParentGroups = true;
                     }
                 }
             }
