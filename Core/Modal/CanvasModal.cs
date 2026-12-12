@@ -42,7 +42,7 @@ namespace Snowdrama
                     _alpha = value;
                     _alpha = _alpha.Clamp(0, 1);
                     this.CanvasGroup.alpha = _alpha;
-                    if (_alpha > 0)
+                    if (_alpha > 0.01f)
                     {
                         this.CanvasGroup.blocksRaycasts = true;
                         this.CanvasGroup.interactable = true;
@@ -50,9 +50,9 @@ namespace Snowdrama
                     }
                     else
                     {
-                        this.CanvasGroup.blocksRaycasts = true;
-                        this.CanvasGroup.interactable = true;
-                        this.CanvasGroup.ignoreParentGroups = true;
+                        this.CanvasGroup.blocksRaycasts = false;
+                        this.CanvasGroup.interactable = false;
+                        this.CanvasGroup.ignoreParentGroups = false;
                     }
                 }
             }
