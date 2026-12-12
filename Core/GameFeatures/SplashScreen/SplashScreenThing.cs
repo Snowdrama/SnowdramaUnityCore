@@ -9,117 +9,140 @@ public class SplashScreen : MonoBehaviour
     [Header("Wait after Images")]
     [SerializeField] private float _endDelay = 0.3f;
 
-    [Header("Fade To Black")]
-    [SerializeField] private Image _fadeToBlackImage;
-    [SerializeField] private float _fadeToBlackTime = 0.5f;
-
     [Header("SceneTransition")]
     [SerializeField] private SceneController_TransitionKeyObject _goToSceneObject;
 
-
     //local stuff
     [Header("Debug")]
-    [SerializeField, EditorReadOnly] private float _currentEndDelay = 0.3f;
-    [SerializeField, EditorReadOnly] private float _currentFadeToBlackTime = 0.3f;
-    [SerializeField, EditorReadOnly] private bool hasTransitioned = false;
+    [SerializeField, EditorReadOnly] private SplashState _state;
+    [SerializeField, EditorReadOnly] private SplashScreenImage _currentImage;
+    [SerializeField, EditorReadOnly] private float _currentEndTime = 0.0f;
     [SerializeField, EditorReadOnly] private int splashIndex = 0;
     [SerializeField, EditorReadOnly] private float localTime = 0.0f;
-    [SerializeField, EditorReadOnly] private SplashScreenImage currentImage;
+
+    private enum SplashState
+    {
+        ShowingImages,
+        Ending,
+        Transitioning,
+        Waiting,
+    }
+
 
     private void Start()
     {
         splashIndex = 0;
         localTime = 0.0f;
-        _currentEndDelay = 0.0f;
-        _currentFadeToBlackTime = 0.0f;
-
-
-        var start = this.ShowImages();
+        _currentEndTime = _endDelay;
     }
 
-    private async Awaitable<bool> ShowImages()
-    {
-        var currentIndex = 0;
+    //private async Awaitable<bool> ShowImages()
+    //{
+    //    var currentIndex = 0;
 
-        while (currentIndex < images.Length)
-        {
-            var localTime = 0.0f;
-            var currentImage = images[currentIndex];
-            while (localTime < currentImage.TotalDuration)
-            {
-                currentImage.UpdateSplashImage(localTime);
-                await Awaitable.NextFrameAsync();
-                localTime += Time.deltaTime;
-            }
-            currentIndex++;
-        }
-        return true;
-    }
+    //    while (currentIndex < images.Length)
+    //    {
+    //        var localTime = 0.0f;
+    //        var currentImage = images[currentIndex];
+    //        while (localTime < _currentImage.TotalDuration)
+    //        {
+    //            _currentImage.UpdateSplashImage(localTime);
+    //            await Awaitable.NextFrameAsync();
+    //            localTime += Time.deltaTime;
+    //        }
+    //        currentIndex++;
+    //    }
+    //    return true;
+    //}
 
     private void Update()
     {
+        //make sure we have images...
         if (images == null || images.Length == 0)
         {
+            Debug.LogError($"No Splash Images!!! Make sure to set some up!");
+            _state = SplashState.Transitioning;
             return;
         }
 
-        //get the current image if there's null
-        if (currentImage == null)
+        switch (_state)
         {
-            currentImage = images[splashIndex];
+            case SplashState.ShowingImages:
+                this.UpdateImages();
+                break;
+            case SplashState.Ending:
+                _currentEndTime -= Time.deltaTime;
+                if (_currentEndTime < 0.0f)
+                {
+                    _state = SplashState.Transitioning;
+                }
+                break;
+            case SplashState.Transitioning:
+                _state = SplashState.Waiting;
+                if (_goToSceneObject != null)
+                {
+                    _goToSceneObject?.GoToScene();
+                }
+                else
+                {
+                    Debug.LogError($"No GoToSceneObject set in SplashScreenThing! Splash screen is stuck!");
+                }
+
+                break;
+            case SplashState.Waiting:
+                break;
+            default:
+                break;
+        }
+    }
+
+
+    private void UpdateImages()
+    {
+        //select an image if you can
+        if (_currentImage == null && splashIndex < images.Length)
+        {
+            ConsoleEx.Yellow($"Selecting splash to play: {splashIndex}");
+            localTime = 0.0f;
+            _currentImage = images[splashIndex];
         }
 
-        //this should be okay
-        if (currentImage == null)
+        //if we're somehow still null we probably fucked up
+        if (_currentImage == null)
         {
-            Debug.LogError($"Splash thing Ran out of images to play!");
+            Debug.LogError($"Image is null! May have run out of images early!");
+            _state = SplashState.Ending;
             return;
         }
 
         //count up to the duration of the image
-        if (localTime <= currentImage.TotalDuration)
+        if (localTime <= _currentImage.TotalDuration)
         {
             localTime += Time.deltaTime;
-            currentImage.UpdateSplashImage(localTime);
+            _currentImage.UpdateSplashImage(localTime);
             return;
         }
 
-        //can we go to the next one?
-        if (localTime >= currentImage.TotalDuration && splashIndex + 1 < images.Length)
+        //Settup for the next one
+        if (localTime >= _currentImage.TotalDuration)
         {
             localTime = 0.0f;
-            currentImage = images[++splashIndex];
-            return;
-        }
+            splashIndex++;
 
-        //we're out of images
-        //start the wait
-        if (_currentEndDelay <= _endDelay)
-        {
-            _currentEndDelay += Time.deltaTime;
-            return;
-        }
 
-        //we're done waiting
-        //skip fading to black if we don't assign it
-        if (_fadeToBlackImage != null)
-        {
-            if (_currentFadeToBlackTime <= _fadeToBlackTime)
+            if (splashIndex < images.Length)
             {
-                _currentFadeToBlackTime += Time.deltaTime;
-                var color = _fadeToBlackImage.color;
-                color.a = Mathf.Lerp(0, 1.0f, _currentFadeToBlackTime / _fadeToBlackTime);
-                _fadeToBlackImage.color = color;
+                ConsoleEx.Yellow($"Moving on to: {splashIndex}");
+                _currentImage = null;
+                return;
+            }
+            else
+            {
+                ConsoleEx.Green($"Finished {splashIndex} ending now!");
+                _state = SplashState.Ending;
                 return;
             }
         }
 
-        //we're done fading to black. 
-        // Transition
-        if (!hasTransitioned)
-        {
-            hasTransitioned = true;
-            _goToSceneObject.GoToScene();
-        }
     }
 }
