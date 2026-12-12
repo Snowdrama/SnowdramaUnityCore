@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -31,13 +32,36 @@ public class SplashScreen : MonoBehaviour
         localTime = 0.0f;
         _currentEndDelay = 0.0f;
         _currentFadeToBlackTime = 0.0f;
+
+
+        var start = this.ShowImages();
     }
 
+    private async Awaitable<bool> ShowImages()
+    {
+        var currentIndex = 0;
+
+        while (currentIndex < images.Length)
+        {
+            var localTime = 0.0f;
+            var currentImage = images[currentIndex];
+            while (localTime < currentImage.TotalDuration)
+            {
+                currentImage.UpdateSplashImage(localTime);
+                await Awaitable.NextFrameAsync();
+                localTime += Time.deltaTime;
+            }
+            currentIndex++;
+        }
+        return true;
+    }
 
     private void Update()
     {
         if (images == null || images.Length == 0)
+        {
             return;
+        }
 
         //get the current image if there's null
         if (currentImage == null)

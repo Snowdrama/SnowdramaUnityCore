@@ -1,10 +1,10 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+[RequireComponent(typeof(Image)), RequireComponent(typeof(RectTransform))]
 public class SplashScreenImage : MonoBehaviour
 {
-    [SerializeField] private Image targetImage;
-    [Header("Timing")]
+    private Image targetImage;
     [SerializeField] private float fadeInTime = 0.2f;
     [SerializeField] private float holdTime = 0.5f;
     [SerializeField] private float fadeOutTime = 0.2f;
@@ -38,6 +38,7 @@ public class SplashScreenImage : MonoBehaviour
     protected void Awake()
     {
         rectTransform = this.GetComponent<RectTransform>();
+        targetImage = this.GetComponent<Image>();
         baseScale = rectTransform.localScale;
         this.UpdateSplashImage(0.0f);
     }
@@ -61,7 +62,9 @@ public class SplashScreenImage : MonoBehaviour
     private float EvaluateAlpha(float t)
     {
         if (t < 0f || t > this.TotalDuration)
+        {
             return 0f;
+        }
 
         // Fade in
         if (t < fadeInTime)
@@ -83,7 +86,10 @@ public class SplashScreenImage : MonoBehaviour
 
     private void HandleAudio(float alpha)
     {
-        if (audioSource == null) return;
+        if (audioSource == null)
+        {
+            return;
+        }
 
         if (alpha <= 0f)
         {
@@ -97,7 +103,9 @@ public class SplashScreenImage : MonoBehaviour
         {
             hasPlayedFadeInAudio = true;
             if (fadeInClip != null)
+            {
                 this.PlayWithVariation(fadeInClip);
+            }
         }
 
         // Fade-out audio
@@ -105,7 +113,9 @@ public class SplashScreenImage : MonoBehaviour
         {
             hasPlayedFadeOutAudio = true;
             if (fadeOutClip != null)
+            {
                 this.PlayWithVariation(fadeOutClip);
+            }
         }
     }
 
@@ -116,9 +126,13 @@ public class SplashScreenImage : MonoBehaviour
         audioSource.pitch = Random.Range(pitchRange.x, pitchRange.y);
 
         if (audioDelay > 0f)
+        {
             audioSource.PlayDelayed(audioDelay);
+        }
         else
+        {
             audioSource.PlayOneShot(clip);
+        }
 
         audioSource.pitch = originalPitch;
     }
@@ -126,7 +140,9 @@ public class SplashScreenImage : MonoBehaviour
     private void HandleScale(float alpha)
     {
         if (!animateScale || rectTransform == null)
+        {
             return;
+        }
 
         var t = Mathf.SmoothStep(0f, 1f, alpha);
         var scaleMultiplier = 1f + (scalePopAmount * t);

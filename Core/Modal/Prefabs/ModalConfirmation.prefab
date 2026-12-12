@@ -232,7 +232,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 49.05
+  m_fontSize: 38.8
   m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -786,7 +786,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 43.1
+  m_fontSize: 34.1
   m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -843,6 +843,7 @@ GameObject:
   - component: {fileID: 4771606066134104163}
   - component: {fileID: 3670457553574801641}
   - component: {fileID: 3762250419051472287}
+  - component: {fileID: 1105587326294666729}
   m_Layer: 5
   m_Name: ModalConfirmation
   m_TagString: Untagged
@@ -908,6 +909,19 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1105587326294666729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7644353294448946582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19177853197653c49984d5e022cabbec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snowdrama.Core::Snowdrama.CanvasModal
+  _fadeTime: 0.5
 --- !u!1 &8326395431913930077
 GameObject:
   m_ObjectHideFlags: 0
