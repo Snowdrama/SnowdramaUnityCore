@@ -79,6 +79,36 @@ public class CursorManager : MonoBehaviour
         this.UpdateCursorState(ControlSchemeManager.CurrentSchemeType);
     }
 
+    public static void SetDefaultMode(bool visible, CursorLockMode lockMode)
+    {
+        instance.defaultVisible = visible;
+        instance.defaultMode = lockMode;
+    }
+    public static void SetGamepadMode(bool visible, CursorLockMode lockMode)
+    {
+        instance.gamepadVisible = visible;
+        instance.gamepadMode = lockMode;
+    }
+    public static void SetKBMMode(bool visible, CursorLockMode lockMode)
+    {
+        instance.kbmVisible = visible;
+        instance.kbmMode = lockMode;
+    }
+    public static void SetKBMMode_SourcesVisible(bool visible, CursorLockMode lockMode)
+    {
+        instance.kbmVisible_sourcesVisible = visible;
+        instance.kbmMode_sourcesVisible = lockMode;
+    }
+    public static void SetTouchMode(bool visible, CursorLockMode lockMode)
+    {
+        instance.touchVisible = visible;
+        instance.touchMode = lockMode;
+    }
+    public static void RequestUpdateCursorState()
+    {
+        instance.UpdateCursorState(ControlSchemeManager.CurrentSchemeType);
+    }
+
     private void UpdateCursorState(ControlSchemeType newType)
     {
         switch (newType)
